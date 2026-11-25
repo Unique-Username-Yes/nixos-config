@@ -3,13 +3,14 @@
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }:
+  outputs = { self, nixpkgs, vpn-confinement, home-manager, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -23,6 +24,7 @@
       nixosConfigurations = {
         nixos-Desktop = nixpkgs.lib.nixosSystem {
           modules = [ 
+            vpn-confinement.nixosModules.default
             ./hosts/desktop/configuration.nix 
             home-manager.nixosModules.home-manager
             {
