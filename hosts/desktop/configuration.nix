@@ -13,6 +13,7 @@
     "nvidia-settings"
     "steam"
     "steam-unwrapped"
+    "spotify"
   ];
 
   # Use the systemd-boot EFI boot loader.

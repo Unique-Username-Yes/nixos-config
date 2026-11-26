@@ -17,6 +17,7 @@
     tree
     mullvad
     vesktop
+    spotify
   ];
 
   programs.bash = {
