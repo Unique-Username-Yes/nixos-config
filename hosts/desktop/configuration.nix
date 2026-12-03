@@ -28,8 +28,13 @@
 
   users.users.mero = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [ 
+      "wheel"
+      "media"
+    ];
   };
+
+  users.groups.media.gid = 965;
 
   programs = {
     hyprland = {
@@ -47,6 +52,15 @@
     firefox = {
       enable = true;
     };
+  };
+
+  services.mullvad-vpn = {
+    enable = true;
+    package = pkgs.mullvad; 
+  };
+
+  services.udisks2 = {
+      enable = true;
   };
 
   services.greetd = {

@@ -15,9 +15,9 @@
   home.packages = with pkgs; [
     firefox
     tree
-    mullvad
     vesktop
     spotify
+    calibre
   ];
 
   programs.bash = {
