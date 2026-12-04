@@ -1,5 +1,11 @@
 local map = vim.keymap.set
 
+local function tpicker(picker)
+  return function()
+    require("telescope.builtin")[picker]()
+  end
+end
+
 map({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
@@ -15,3 +21,8 @@ map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 -- Keep selection when indenting
 map("v", "<", "<gv")
 map("v", ">", ">gv")
+
+-- Telescope
+map("n", "<leader>ff", tpicker("find_files"), { desc = "Find files" })
+map("n", "<leader>fg", tpicker("live_grep"), { desc = "Live grep" })
+map("n", "<leader>fa", tpicker("grep_string"), { desc = "Grep word under cursor" })
