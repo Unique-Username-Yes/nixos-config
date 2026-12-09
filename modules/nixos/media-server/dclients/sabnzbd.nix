@@ -18,10 +18,10 @@ in {
 
     systemd.services.sabnzbd.serviceConfig = {
       ProtectSystem = "strict";
+      PrivateTmp = true;
       ReadWritePaths = [
         "${dataDir}/usenet"
         config.services.sabnzbd.stateDir
-        "/tmp"
       ];
       InaccessiblePaths = [
         "-${dataDir}/media"

@@ -12,10 +12,10 @@ in {
 
     systemd.services.qbittorrent.serviceConfig = {
       ProtectSystem = lib.mkForce "strict";
+      PrivateTmp = lib.mkForce true;
       ReadWritePaths = [
         "${dataDir}/torrents"
         config.services.qbittorrent.profileDir
-        "/tmp"
       ];
       InaccessiblePaths = [
         "-${dataDir}/media"

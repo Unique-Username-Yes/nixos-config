@@ -14,7 +14,11 @@
     };
   };
 
+<<<<<<< HEAD
   outputs = { self, nixpkgs, vpn-confinement, home-manager, sops-nix, ... }:
+=======
+  outputs = { self, nixpkgs, vpn-confinement, home-manager, sops-nix, ... }@inputs: 
+>>>>>>> c03500d (Add sops secret manager)
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -23,10 +27,14 @@
         packages = with pkgs; [
           nixd
           nixfmt
+          sops
+          age
+          ssh-to-age
         ];
       };
       nixosConfigurations = {
         nixos-Desktop = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
           modules = [ 
             sops-nix.nixosModules.sops
             vpn-confinement.nixosModules.default

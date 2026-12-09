@@ -1,9 +1,14 @@
+<<<<<<< HEAD
 { lib, pkgs, config, ... }:
+=======
+{ lib, pkgs, inputs, config, ... }:
+>>>>>>> c03500d (Add sops secret manager)
 
 {
   imports =
     [
       ./hardware-configuration.nix
+      inputs.sops-nix.nixosModules.sops
       ../../modules/nixos/media-server
     ];
 
@@ -130,6 +135,10 @@
 
   sops = {
     defaultSopsFile = ../../secrets/secrets.yaml;
+<<<<<<< HEAD
+=======
+    defaultSopsFormat = "yaml";
+>>>>>>> c03500d (Add sops secret manager)
     age.keyFile = "/var/lib/sops-nix/key.txt";
     secrets.mullvad-wg.restartUnits = [ "wg.service" ];
   };
