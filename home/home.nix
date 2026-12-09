@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 {
   imports = [
     ./programs/hyprland
@@ -18,6 +18,7 @@
     vesktop
     spotify
     calibre
+    sops
   ];
 
   programs.bash = {

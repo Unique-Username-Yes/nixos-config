@@ -1,9 +1,10 @@
-{ config, lib, pkgs, ... }:
+{ lib, pkgs, config, ... }:
 
 {
   imports =
     [
       ./hardware-configuration.nix
+      ../../modules/nixos/media-server
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -14,6 +15,8 @@
     "steam"
     "steam-unwrapped"
     "spotify"
+    "plexmediaserver"
+    "unrar"
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -117,6 +120,43 @@
     open = true;
     nvidiaSettings = true;
     powerManagement.enable = true;
+  };
+
+  fileSystems."/data" = {
+    device = "/dev/disk/by-uuid/6cc64ac3-11a6-4319-a3cd-a70d82de395b";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
+  sops = {
+    defaultSopsFile = ../../secrets/secrets.yaml;
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+    secrets.mullvad-wg.restartUnits = [ "wg.service" ];
+  };
+
+  media-server = {
+    enable = true;
+
+    storage.dataDir = "/data/data";
+    vpn = {
+      enable = true;
+      wgConfigFile = config.sops.secrets.mullvad-wg.path;
+      allowedIngress = [ "192.168.1.0/24" ];
+    };
+    services = {
+      plex.enable = true;
+      sonarr.enable = true;
+      radarr.enable = true;
+      prowlarr.enable = true;
+      qbittorrent = {
+        enable = true;
+        vpn = true;
+      };
+      sabnzbd = {
+        enable = true;
+        vpn = true;
+      };
+    };
   };
 
   system.stateVersion = "26.05"; # Did you read the comment? no

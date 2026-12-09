@@ -1,0 +1,9 @@
+keys:
+  - &user age1j3x2dvcykjqe8ksw9sq09kts9n9gm0cdpcn2qau3phcfclt4fdvq6hghz4
+  - &machine age1puuxlygy92mglqvppv0h4pk703zxl36yu54vg9x4qt2azuzsps0qkhhaqz 
+creation_rules:
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+        - *user
+        - *machine
