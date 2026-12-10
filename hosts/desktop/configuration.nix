@@ -99,6 +99,17 @@
     nerd-fonts.jetbrains-mono
   ];
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    settings.General = {
+      JustWorksRepairing = "always";
+      FastConnectable = true;
+    };
+  };
+
+  services.blueman.enable = true;
+
   hardware.graphics.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
