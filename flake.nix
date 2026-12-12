@@ -7,9 +7,13 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }:
+  outputs = { self, nixpkgs, home-manager, sops-nix, ... }@inputs: 
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -18,11 +22,16 @@
         packages = with pkgs; [
           nixd
           nixfmt
+          sops
+          age
+          ssh-to-age
         ];
       };
       nixosConfigurations = {
         nixos-Desktop = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
           modules = [ 
+            sops-nix.nixosModules.sops
             ./hosts/desktop/configuration.nix 
             home-manager.nixosModules.home-manager
             {

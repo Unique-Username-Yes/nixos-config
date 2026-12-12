@@ -1,9 +1,11 @@
-{ config, lib, pkgs, ... }:
+{ lib, pkgs, inputs, ... }:
 
 {
   imports =
     [
       ./hardware-configuration.nix
+      inputs.sops-nix.nixosModules.sops
+      ../../modules/nixos/media-server
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -117,6 +119,13 @@
     open = true;
     nvidiaSettings = true;
     powerManagement.enable = true;
+  };
+
+
+  sops = {
+    defaultSopsFile = ../../secrets/secrets.yaml;
+    defaultSopsFormat = "yaml";
+    age.keyFile = "/var/lib/sops-nix/key.txt";
   };
 
   system.stateVersion = "26.05"; # Did you read the comment? no
