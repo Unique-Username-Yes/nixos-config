@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-{ lib, pkgs, config, ... }:
-=======
-{ lib, pkgs, inputs, config, ... }:
->>>>>>> c03500d (Add sops secret manager)
+{ lib, pkgs, inputs, ... }:
 
 {
   imports =
@@ -20,8 +16,6 @@
     "steam"
     "steam-unwrapped"
     "spotify"
-    "plexmediaserver"
-    "unrar"
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -127,45 +121,11 @@
     powerManagement.enable = true;
   };
 
-  fileSystems."/data" = {
-    device = "/dev/disk/by-uuid/6cc64ac3-11a6-4319-a3cd-a70d82de395b";
-    fsType = "ext4";
-    options = [ "nofail" ];
-  };
 
   sops = {
     defaultSopsFile = ../../secrets/secrets.yaml;
-<<<<<<< HEAD
-=======
     defaultSopsFormat = "yaml";
->>>>>>> c03500d (Add sops secret manager)
     age.keyFile = "/var/lib/sops-nix/key.txt";
-    secrets.mullvad-wg.restartUnits = [ "wg.service" ];
-  };
-
-  media-server = {
-    enable = true;
-
-    storage.dataDir = "/data/data";
-    vpn = {
-      enable = true;
-      wgConfigFile = config.sops.secrets.mullvad-wg.path;
-      allowedIngress = [ "192.168.1.0/24" ];
-    };
-    services = {
-      plex.enable = true;
-      sonarr.enable = true;
-      radarr.enable = true;
-      prowlarr.enable = true;
-      qbittorrent = {
-        enable = true;
-        vpn = true;
-      };
-      sabnzbd = {
-        enable = true;
-        vpn = true;
-      };
-    };
   };
 
   system.stateVersion = "26.05"; # Did you read the comment? no
