@@ -4,6 +4,8 @@ let
   compose = "${pkgs.docker-compose}/bin/docker-compose -p media --project-directory /var/lib/media-stack -f ${./compose.yaml} --env-file ${envFile}";
   envFile = config.sops.templates."media-stack.env".path;
 in {
+  hardware.nvidia-container-toolkit.enable = true;
+
   sops.secrets.wireguard_private_key = { };
   sops.secrets.wireguard_addresses = { };
   sops.secrets.recyclarr_api_key = { };

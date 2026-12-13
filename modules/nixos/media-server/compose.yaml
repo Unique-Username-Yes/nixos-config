@@ -17,7 +17,6 @@ services:
     devices:
       - /dev/net/tun:/dev/net/tun
     ports:
-      - 8888:8888/tcp # HTTP proxy
       - 6881:6881/udp
       - 8085:8085/tcp
       - 6789:6789
@@ -27,6 +26,7 @@ services:
       - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
       - WIREGUARD_ADDRESSES=${WIREGUARD_ADDRESSES}
       - SERVER_CITIES=London
+      - HTTPPROXY=on
 
   radarr:
     <<: *common
@@ -99,6 +99,19 @@ services:
     volumes:
       - ${CONFIG_DIR}/plex:/config
       - ${DATA_DIR}/media:/data/media:ro
+      - type: tmpfs
+        target: /transcode
+        tmpfs:
+          size: 4294967296
+          mode: 01777
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids:
+                - nvidia.com/gpu=all
+              capabilities: [gpu]
 
   recyclarr:
     <<: *common
@@ -110,3 +123,11 @@ services:
       - RECYCLARR_API_KEY=${RECYCLARR_API_KEY}
     volumes:
       - ${CONFIG_DIR}/recyclarr:/config
+
+  flaresolverr:
+    <<: *common
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    environment:
+      TZ: ${TZ}
+      LOG_LEVEL: info
